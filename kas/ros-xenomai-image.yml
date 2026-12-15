@@ -17,14 +17,14 @@ repos:
 
   isar:
     url: https://github.com/ilbers/isar.git
-    commit: 2bac0a0c07d0d1335900367257d8c0cd5c2ee107
+    commit: 29580ffbbe795cd78b6c95314a8a20e2c6ef7be4
     layers:
       meta:
       meta-isar:
 
   xenomai-images:
     url: https://gitlab.com/Xenomai/xenomai-images.git
-    commit: fec90e4a6c0a3e6df0f03476a0ba20d94ad67230
+    commit: 1fcd1cee7bb97294f6dfa3c0b38052fff2b22a35
 
 local_conf_header:
   arch: |

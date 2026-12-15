@@ -4,8 +4,8 @@ An ISAR layer that builds an Ubuntu 26.04 image with a Xenomai 4 (EVL)
 real-time kernel and ROS 2 Lyrical from packages.ros.org.
 
 The kernel and libevl come from the xenomai-images layer, the rest is plain
-ISAR. The EVL side is pinned to ABI 45: kernel 6.18 (v6.18.22-evl5-rebase)
-and libevl r59.
+ISAR. The EVL side is pinned to ABI 48: kernel 6.18 (v6.18.65-evl2-rebase)
+and libevl r63.
 
 ## Building
 

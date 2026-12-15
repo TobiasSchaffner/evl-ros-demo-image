@@ -12,17 +12,15 @@ inherit dpkg
 
 DESCRIPTION = "Safe Rust bindings for EVL"
 
-CRATE_VERSION = "0.6.2"
+CRATE_VERSION = "0.7.2"
 EMBEDDED_TIME_VERSION = "0.12.1"
 
 SRC_URI = " \
     git://gitlab.com/Xenomai/xenomai4/revl.git;protocol=https;branch=master \
-    file://0001-timer-fix-wait-return-value-handling.patch \
-    file://0002-timer-fix-itimerspec-conversion.patch \
     https://static.crates.io/crates/embedded-time/embedded-time-${EMBEDDED_TIME_VERSION}.crate;sha256sum=d7a4b4d10ac48d08bfe3db7688c402baadb244721f30a77ce360bd24c3dffe58 \
     file://debian \
 "
-SRCREV = "1d7713418d70ef2e90c96396a7a5c2467ab3ff24"
+SRCREV = "f4ba469f1f4b9c4a6576d389ff7d914bf87b7b67"
 
 DEPENDS = "librust-evl-sys"
 
@@ -35,8 +33,8 @@ TEMPLATE_VARS += "DEBIAN_BUILD_DEPENDS"
 
 do_prepare_build() {
     # Resolve evl-sys from the system registry instead of git, and match
-    # the version we actually ship (upstream still points at 0.32).
-    sed -i 's|^evl-sys = .*|evl-sys = "0.36"|' ${S}/Cargo.toml
+    # the version we actually ship (upstream points at a git tag).
+    sed -i 's|^evl-sys = .*|evl-sys = "0.48"|' ${S}/Cargo.toml
     rm -f ${S}/Cargo.lock
 
     tar -C ${S} -xzf ${WORKDIR}/embedded-time-${EMBEDDED_TIME_VERSION}.crate

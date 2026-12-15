@@ -11,16 +11,16 @@ inherit dpkg
 
 DESCRIPTION = "Rust crate evl-sys for Xenomai EVL"
 
-# 0.36.1 vendors EVL ABI 45, which is what libevl r59 and the
-# v6.18.x-evl5 kernel implement.
-CRATE_VERSION = "0.36.1"
+# 0.48.1 vendors EVL ABI 48, which is what libevl r63 and the
+# v6.18.65-evl2 kernel implement.
+CRATE_VERSION = "0.48.1"
 
 SRC_URI = " \
     git://gitlab.com/Xenomai/xenomai4/evl-sys.git;protocol=https;branch=master \
     file://debian \
     file://build.rs \
 "
-SRCREV = "d1ac0537f5c140a1d021dd40c3f6815f8494250f"
+SRCREV = "69d8a428926ee2af3ed09669d298b3155fa823d5"
 
 DEPENDS = "libevl"
 
