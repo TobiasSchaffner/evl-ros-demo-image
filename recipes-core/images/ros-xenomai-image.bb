@@ -45,3 +45,9 @@ IMAGE_PREINSTALL += "\
 
 # no need for an SBOM here, it only costs build time
 ROOTFS_FEATURES:remove = "generate-sbom"
+
+# Also emit an xz copy of the image. The plain one is ~2 GB of mostly empty
+# space, the compressed one lands near 275 MB, which fits in a CI artifact.
+# The plain one stays because the system test boots it directly.
+IMAGE_FSTYPES:append:qemu-amd64 = " ext4.xz"
+IMAGE_FSTYPES:append:rpi4 = " wic.xz"

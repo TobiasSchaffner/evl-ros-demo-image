@@ -55,6 +55,17 @@ jobs:
       - name: Build the image
         run: ./kas-container build ${{ matrix.kas }}
 
+      # before the test, so a failing test still leaves the image behind
+      - name: Upload the image
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-${{ matrix.target }}
+          path: build/tmp/deploy/images/*/*.xz
+          # the file is already compressed, so do not spend time zipping it
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+
       - name: Boot the image and run the system test
         if: matrix.test
         run: python3 testsuite/test-evl-ros.py
