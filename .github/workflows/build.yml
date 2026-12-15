@@ -29,7 +29,7 @@ jobs:
             test: false
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Make room for the build
         # the image plus the kernel build needs more than a stock runner has
@@ -57,7 +57,7 @@ jobs:
 
       # before the test, so a failing test still leaves the image behind
       - name: Upload the image
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: image-${{ matrix.target }}
           path: build/tmp/deploy/images/*/*.xz
@@ -72,7 +72,7 @@ jobs:
 
       - name: Collect logs
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: build-logs-${{ matrix.target }}
           path: |
